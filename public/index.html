@@ -250,7 +250,7 @@
         </div>
     </div>
     <div id="review-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop"><div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl m-4"><div id="review-modal-header" class="p-6 border-b"><h2 class="text-xl font-semibold">Review Vendor Submission</h2></div><div class="p-6 overflow-y-auto review-modal-content"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="space-y-4"><h3 class="font-semibold text-lg text-gray-800 border-b pb-2">Data Submitted by Vendor</h3><div id="review-vendor-data" class="text-sm text-gray-700 space-y-3"></div></div><div class="space-y-4 bg-gray-50 p-4 rounded-lg"><h3 class="font-semibold text-lg text-gray-800 border-b pb-2">Declarant Information</h3><p id="review-prompt-text" class="text-sm text-gray-600">Please add your internal references before final submission.</p><input type="hidden" id="review-report-id"><div><label class="block text-sm font-medium text-gray-700">Invoice Number</label><input type="text" id="review-invoice-number" required placeholder="e.g., 7224843" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div><div><label class="block text-sm font-medium text-gray-700">SAD Reference Number</label><input type="text" id="review-sad-reference" placeholder="SAD document reference" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div><div><label class="block text-sm font-medium text-gray-700">Representative Name</label><input type="text" id="review-rep-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div><div><label class="block text-sm font-medium text-gray-700">Representative ID</label><input type="text" id="review-rep-id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div></div></div></div><div class="p-4 bg-gray-50 flex justify-end space-x-3 rounded-b-xl"><button id="cancel-review-btn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">Cancel</button><button id="final-submit-btn" class="bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition">Final Submit</button></div></div></div>
-    
+
     <!-- Custom Modals -->
     <div id="confirm-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden modal-backdrop">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm m-4">
@@ -319,18 +319,18 @@
                              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                                 <div><label class="block text-sm font-medium text-gray-700">Type of instrument (carbon pricing)</label><input type="text" data-cp-key="instrumentType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Currency</label><input type="text" data-cp-key="currency" placeholder="e.g. EUR" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
-                                
+
                                 <div class="md:col-span-2 border-t pt-4 mt-2"><h4 class="font-medium text-gray-800">Carbon Price Due</h4></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Share of total embedded emissions covered by the carbon price</label><input type="number" step="any" min="0" max="100" data-cp-key="shareCovered" placeholder="%" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Embedded emissions covered by the carbon price</label><input type="number" step="any" min="0" data-cp-key="emissionsCovered" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Carbon price (CP) due (per produced t or MWh)</label><input type="number" step="any" min="0" data-cp-key="priceDue" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
-                                
+
                                 <div class="md:col-span-2 border-t pt-4 mt-2"><h4 class="font-medium text-gray-800">Rebates</h4></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Type of rebate</label><input type="text" data-cp-key="rebateType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Share of embedded emissions covered by the rebate</label><input type="number" step="any" min="0" max="100" data-cp-key="rebateShare" placeholder="%" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Embedded emissions covered by rebate</label><input type="number" step="any" min="0" data-cp-key="rebateEmissionsCovered" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
                                 <div><label class="block text-sm font-medium text-gray-700">Amount of rebate (per produced t or MWh)</label><input type="number" step="any" min="0" data-cp-key="rebateAmount" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
-                                
+
                                 <div class="md:col-span-2 border-t pt-4 mt-2"><h4 class="font-medium text-gray-800">Result</h4></div>
                                 <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700">Result: Effective CP due (per produced t or MWh)</label><input type="number" step="any" data-cp-key="effectivePrice" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100"></div>
                             </div>
@@ -354,12 +354,12 @@
             apiKey: "AIzaSyBFueJGpfJj1DN9TRAYRrKJdcVTZbDtiME",
             authDomain: "amscbam-64cd8.firebaseapp.com",
             projectId: "amscbam-64cd8",
-            storageBucket: "amscbam-64cd8.appspot.com",
+            storageBucket: "amscbam-64cd8.appspot.com", // Corrected storage bucket
             messagingSenderId: "513978793979",
             appId: "1:513978793979:web:b638118c8c7bc0b576155e"
         };
-        const staticAppId = 'cbam-reporting-tool-app';
-        
+        const staticAppId = 'cbam-reporting-tool-app'; // Used for constructing paths if __app_id isn't available
+
         let app, db, auth, storage;
         let vendorsCol, reportsCol;
 
@@ -368,7 +368,7 @@
         let vendors = [];
         let reports = [];
         const CBAM_PREFIXES = ['2523', '2716', '2804', '2808', '2814', '2834', '3102', '3105', '72', '73', '76'];
-        
+
         // --- UI ELEMENTS & VIEWS ---
         const mainAppView = document.getElementById('main-app');
         const operatorSubmissionView = document.getElementById('operator-submission-page');
@@ -378,13 +378,13 @@
             const modal = document.getElementById('alert-modal');
             const content = document.getElementById('alert-modal-content');
             document.getElementById('alert-modal-text').textContent = message;
-            
+
             content.classList.toggle('bg-red-500', isError);
             content.classList.toggle('bg-teal-500', !isError);
 
             modal.classList.remove('hidden');
             let timer = setTimeout(() => modal.classList.add('hidden'), 4000);
-            
+
             document.getElementById('alert-modal-close').onclick = () => {
                 modal.classList.add('hidden');
                 clearTimeout(timer);
@@ -401,7 +401,7 @@
             const cancelBtn = document.getElementById('confirm-modal-cancel');
 
             const close = () => modal.classList.add('hidden');
-            
+
             okBtn.onclick = () => {
                 onOk();
                 close();
@@ -419,7 +419,7 @@
                 if(btn.getAttribute('onclick').includes(pageId)) { btn.classList.add('active'); }
             });
         }
-        
+
         window.showMainApp = function() {
             operatorSubmissionView.classList.add('hidden');
             mainAppView.classList.remove('hidden');
@@ -429,7 +429,13 @@
 
         async function showOperatorSubmissionPage(vendorId) {
             let vendor;
-            const appId = typeof __app_id !== 'undefined' ? __app_id : staticAppId;
+            // Check if Firebase services are initialized
+            if (!db || !vendorsCol) {
+                 console.error("Firestore not initialized when trying to show operator page.");
+                 document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Database Connection Issue</h1><p>Could not connect to the database. Please try again later.</p></div>`;
+                 return;
+            }
+
 
             if (vendorId === 'previewVendorId') {
                 vendor = {
@@ -437,11 +443,21 @@
                     installationName: 'Main Factory'
                 };
             } else {
-                const vendorRef = doc(db, `/artifacts/${appId}/public/data/vendors`, vendorId);
-                const vendorSnap = await getDoc(vendorRef);
+                // Use the root collection reference directly
+                const vendorRef = doc(vendorsCol, vendorId);
+                let vendorSnap;
+                try {
+                    vendorSnap = await getDoc(vendorRef);
+                } catch (error) {
+                     console.error("Error fetching vendor document:", error);
+                     document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Database Error</h1><p>Could not retrieve supplier information. Please check the link or contact support.</p></div>`;
+                     return;
+                }
+
 
                 if (!vendorSnap.exists()) {
-                    document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Invalid Supplier Link</h1><p>The provided link is not valid or has expired. Please contact the sender.</p></div>`;
+                    console.error(`Vendor document with ID ${vendorId} not found in collection ${vendorsCol.path}.`);
+                    document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Invalid Supplier Link</h1><p>The provided link is not valid or the supplier data could not be found. Please contact the sender.</p></div>`;
                     return;
                 };
                 vendor = vendorSnap.data();
@@ -452,9 +468,9 @@
             document.getElementById('submission-success').classList.add('hidden');
             document.getElementById('submission-operator-name').textContent = vendor.operatorName;
             document.getElementById('submission-installation-name').textContent = vendor.installationName;
-            
+
             document.getElementById('submission-goods-list').innerHTML = '';
-            addSubmissionGood(); 
+            addSubmissionGood();
 
             mainAppView.classList.add('hidden');
             mainAppView.classList.remove('flex');
@@ -495,7 +511,7 @@
         function renderReportsTable(searchTerm = '') {
             const tableBody = document.getElementById('reports-table-body');
             tableBody.innerHTML = '';
-            
+
             const filteredReports = reports.filter(report => {
                 const operator = vendors.find(v => v.id === report.operatorId);
                 const searchString = `${report.period} ${operator ? operator.operatorName : ''} ${report.status}`.toLowerCase();
@@ -525,7 +541,7 @@
                 tableBody.appendChild(row);
             });
         }
-        
+
         // --- VENDOR MANAGEMENT ---
         function renderVendors(searchTerm = '') {
             const vendorListBody = document.getElementById('vendor-list-body');
@@ -567,7 +583,7 @@
             vendorModal.classList.remove('hidden');
         }
 
-        function closeVendorModal() { 
+        function closeVendorModal() {
             document.getElementById('vendor-modal').classList.add('hidden');
         }
 
@@ -586,7 +602,7 @@
         }
 
         window.editVendor = (id) => openVendorModal(id);
-        window.deleteVendor = (id) => { 
+        window.deleteVendor = (id) => {
             showConfirm('Delete Supplier?', 'Are you sure you want to delete this supplier? This action is permanent.', async () => {
                  await deleteDoc(doc(vendorsCol, id));
             });
@@ -638,7 +654,7 @@
                 showAlert('Please enter a valid 8 to 10 digit CN code.', true);
             }
         }
-        
+
         function getEmailBody(showAlertFlag = true) {
             const shareLinkModal = document.getElementById('share-link-modal');
             const vendorId = shareLinkModal.dataset.vendorId;
@@ -651,8 +667,12 @@
                 return 'Please add CN codes to generate the email body.';
             }
 
-            const submissionLink = `${window.location.origin}${window.location.pathname}?vendor=${vendorId}`;
-            
+            // Construct the URL using the current page's location, replacing any existing query params
+            const currentUrl = new URL(window.location.href);
+            currentUrl.search = `?vendor=${vendorId}`; // Set only the vendor parameter
+            const submissionLink = currentUrl.toString();
+
+
             return `Dear ${vendor.contactName || 'Supplier'},
 
 As part of the EU's Carbon Border Adjustment Mechanism (CBAM) regulation, we require emissions data for the products you supply to us.
@@ -668,7 +688,7 @@ Thank you for your prompt cooperation.
 Best regards,
 ${appSettings.declarantName || 'Your Company'}`;
         }
-        
+
         window.copyForEmail = function(elementId, button) {
              const element = document.getElementById(elementId);
              element.select();
@@ -681,10 +701,10 @@ ${appSettings.declarantName || 'Your Company'}`;
                 showAlert('Failed to copy. Please copy the text manually.', true);
             }
         }
-        
+
         // --- OPERATOR SUBMISSION PAGE LOGIC ---
         const addSubmissionGood = () => document.getElementById('submission-goods-list').appendChild(document.getElementById('submission-good-template').content.cloneNode(true));
-        
+
         // --- REVIEW MODAL ---
         window.openReviewModal = function(reportId, isViewMode = false) {
             const reviewModal = document.getElementById('review-modal');
@@ -693,7 +713,7 @@ ${appSettings.declarantName || 'Your Company'}`;
 
             const vendorDataContainer = document.getElementById('review-vendor-data');
             vendorDataContainer.innerHTML = `<p><strong>Installation Name:</strong> ${report.vendorData.install_name}</p><h4 class="font-semibold mt-4 border-t pt-2">Goods (${(report.goods || []).length})</h4>${(report.goods || []).map(g => `<div class="border p-2 rounded-md mt-2 bg-gray-50"><p><strong>CN Code:</strong> ${g.cnCode}</p><p><strong>Direct Emissions:</strong> ${g.directEmissions} tCO2e/tonne</p><p><strong>Indirect Emissions:</strong> ${g.indirectEmissions} tCO2e/tonne</p></div>`).join('')}`;
-            
+
             document.getElementById('review-report-id').value = reportId;
             const reviewInvoiceInput = document.getElementById('review-invoice-number');
             const reviewSadInput = document.getElementById('review-sad-reference');
@@ -704,7 +724,7 @@ ${appSettings.declarantName || 'Your Company'}`;
             reviewSadInput.value = report.declarantInfo.sad || '';
             reviewRepNameInput.value = report.declarantInfo.repName || '';
             reviewRepIdInput.value = report.declarantInfo.repId || '';
-            
+
             const isReadonly = isViewMode;
             [reviewInvoiceInput, reviewSadInput, reviewRepNameInput, reviewRepIdInput].forEach(el => el.disabled = isReadonly);
 
@@ -715,7 +735,7 @@ ${appSettings.declarantName || 'Your Company'}`;
             document.getElementById('review-prompt-text').textContent = isViewMode ? 'This report has been submitted and cannot be edited.' : 'Please add your internal references before final submission.';
             finalSubmitBtn.classList.toggle('hidden', isViewMode);
             document.getElementById('cancel-review-btn').textContent = isViewMode ? 'Close' : 'Cancel';
-            
+
             reviewModal.classList.remove('hidden');
         }
 
@@ -725,13 +745,13 @@ ${appSettings.declarantName || 'Your Company'}`;
             const reportId = document.getElementById('review-report-id').value;
             const reportRef = doc(reportsCol, reportId);
             const declarantInfo = { invoice: document.getElementById('review-invoice-number').value, sad: document.getElementById('review-sad-reference').value, repName: document.getElementById('review-rep-name').value, repId: document.getElementById('review-rep-id').value };
-            
+
             await updateDoc(reportRef, {
                 status: 'Submitted',
                 lastEdited: new Date().toISOString().split('T')[0],
                 declarantInfo: declarantInfo
             });
-            
+
             closeReviewModal();
         }
 
@@ -791,54 +811,85 @@ ${appSettings.declarantName || 'Your Company'}`;
             link.click();
             document.body.removeChild(link);
         }
-        
+
         // --- INITIALIZATION ---
         async function setupFirebaseAndListeners() {
-            app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-            auth = getAuth(app);
-            storage = getStorage(app);
-            setLogLevel('debug');
-
             try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                storage = getStorage(app);
+                setLogLevel('debug');
+
                 await signInAnonymously(auth);
+                console.log("Firebase initialized and signed in anonymously.");
+
             } catch (error) {
-                console.error("Authentication failed:", error);
-                document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Authentication Failed</h1><p>Could not connect to the database. Please check your Firebase project settings and ensure Anonymous Authentication is enabled.</p></div>`;
+                console.error("Firebase Initialization or Auth failed:", error);
+                document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Initialization Failed</h1><p>Could not initialize database connection. Details: ${error.message}</p></div>`;
                 document.getElementById('loading-overlay').style.display = 'none';
-                return false;
+                return false; // Indicate failure
             }
-            
+
+             // Define collection references AFTER successful initialization
             vendorsCol = collection(db, `vendors`);
             reportsCol = collection(db, `reports`);
 
+            // Setup listeners only if initialization succeeded
             onSnapshot(vendorsCol, (snapshot) => {
                 vendors = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                if (mainAppView.classList.contains('flex')) {
+                if (mainAppView.classList.contains('flex')) { // Only render if main app is visible
                      renderVendors();
                      renderDashboardStats();
                 }
-            }, (error) => console.error("Error fetching vendors:", error));
+                 console.log(`Fetched ${vendors.length} vendors.`);
+            }, (error) => {
+                 console.error("Error fetching vendors:", error);
+                 showAlert("Error fetching supplier data.", true);
+            });
+
 
             onSnapshot(reportsCol, (snapshot) => {
                 reports = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                if (mainAppView.classList.contains('flex')) {
+                 if (mainAppView.classList.contains('flex')) { // Only render if main app is visible
                     renderDashboard();
-                }
-            }, (error) => console.error("Error fetching reports:", error));
-            
-            return true;
+                 }
+                 console.log(`Fetched ${reports.length} reports.`);
+            }, (error) => {
+                console.error("Error fetching reports:", error);
+                showAlert("Error fetching report data.", true);
+            });
+
+
+            return true; // Indicate success
         }
 
         function initializeMainApp() {
-            document.getElementById('report-search').addEventListener('input', (e) => renderReportsTable(e.target.value));
-            document.getElementById('vendor-search').addEventListener('input', (e) => renderVendors(e.target.value));
-            document.getElementById('add-vendor-btn').addEventListener('click', () => openVendorModal());
-            document.getElementById('cancel-vendor-btn').addEventListener('click', closeVendorModal);
-            document.getElementById('save-vendor-btn').addEventListener('click', saveVendor);
-            document.getElementById('download-vendors-btn').addEventListener('click', exportVendorsAsCSV);
-            document.getElementById('import-vendors-btn').addEventListener('click', () => document.getElementById('import-csv-input').click());
-            document.getElementById('import-csv-input').addEventListener('change', (e) => {
+            // Ensure elements exist before adding listeners
+             const reportSearch = document.getElementById('report-search');
+             const vendorSearch = document.getElementById('vendor-search');
+             const addVendorBtn = document.getElementById('add-vendor-btn');
+             const cancelVendorBtn = document.getElementById('cancel-vendor-btn');
+             const saveVendorBtn = document.getElementById('save-vendor-btn');
+             const downloadVendorsBtn = document.getElementById('download-vendors-btn');
+             const importVendorsBtn = document.getElementById('import-vendors-btn');
+             const importCsvInput = document.getElementById('import-csv-input');
+             const saveSettingsBtn = document.getElementById('save-settings-btn');
+             const cancelReviewBtn = document.getElementById('cancel-review-btn');
+             const finalSubmitBtn = document.getElementById('final-submit-btn');
+             const addCnCodeBtn = document.getElementById('add-cn-code-btn');
+             const closeShareModalBtn = document.getElementById('close-share-modal-btn');
+             const exportPeriodBtn = document.getElementById('export-period-btn');
+
+
+            if (reportSearch) reportSearch.addEventListener('input', (e) => renderReportsTable(e.target.value));
+            if (vendorSearch) vendorSearch.addEventListener('input', (e) => renderVendors(e.target.value));
+            if (addVendorBtn) addVendorBtn.addEventListener('click', () => openVendorModal());
+            if (cancelVendorBtn) cancelVendorBtn.addEventListener('click', closeVendorModal);
+            if (saveVendorBtn) saveVendorBtn.addEventListener('click', saveVendor);
+            if (downloadVendorsBtn) downloadVendorsBtn.addEventListener('click', exportVendorsAsCSV);
+            if (importVendorsBtn) importVendorsBtn.addEventListener('click', () => importCsvInput.click());
+            if (importCsvInput) importCsvInput.addEventListener('change', (e) => {
                  const file = e.target.files[0];
                 if (file) {
                     const reader = new FileReader();
@@ -847,163 +898,282 @@ ${appSettings.declarantName || 'Your Company'}`;
                         const lines = csv.split('\n').slice(1);
                         let importedCount = 0;
                         lines.forEach(line => {
-                            const [operatorName, installationName, country, status, contactName, contactEmail] = line.split(',');
-                            if (operatorName && installationName && country) {
-                                addDoc(vendorsCol, { operatorName: operatorName.trim(), installationName: installationName.trim(), country: country.trim(), status: 'Awaiting Data', contactName: contactName ? contactName.trim() : '', contactEmail: contactEmail ? contactEmail.trim() : '' });
-                                importedCount++;
+                            const values = line.split(','); // Basic CSV split, might need improvement for quoted fields
+                             if (values.length >= 3) {
+                                const [operatorName, installationName, country, status, contactName, contactEmail] = values.map(v => v.trim());
+                                if (operatorName && installationName && country) {
+                                    addDoc(vendorsCol, {
+                                        operatorName: operatorName,
+                                        installationName: installationName,
+                                        country: country,
+                                        status: 'Awaiting Data',
+                                        contactName: contactName || '',
+                                        contactEmail: contactEmail || ''
+                                    });
+                                    importedCount++;
+                                }
                             }
                         });
                         showAlert(`${importedCount} suppliers imported successfully.`);
                     };
+                     reader.onerror = (err) => {
+                        console.error("Error reading CSV file:", err);
+                        showAlert("Error reading the selected file.", true);
+                    };
                     reader.readAsText(file);
                 }
-                e.target.value = '';
+                e.target.value = ''; // Reset file input
             });
-            document.getElementById('save-settings-btn').addEventListener('click', () => {
+            if (saveSettingsBtn) saveSettingsBtn.addEventListener('click', () => {
                 appSettings.declarantName = document.getElementById('setting-declarant-name').value;
                 appSettings.eoriNumber = document.getElementById('setting-eori-number').value;
                 showAlert('Settings Saved!');
             });
-            document.getElementById('cancel-review-btn').addEventListener('click', closeReviewModal);
-            document.getElementById('final-submit-btn').addEventListener('click', finalSubmit);
-            document.getElementById('add-cn-code-btn').addEventListener('click', addCnCodeToList);
-            document.getElementById('close-share-modal-btn').addEventListener('click', () => document.getElementById('share-link-modal').classList.add('hidden'));
-            document.getElementById('export-period-btn').addEventListener('click', exportPeriodReports);
-            
+            if (cancelReviewBtn) cancelReviewBtn.addEventListener('click', closeReviewModal);
+            if (finalSubmitBtn) finalSubmitBtn.addEventListener('click', finalSubmit);
+            if (addCnCodeBtn) addCnCodeBtn.addEventListener('click', addCnCodeToList);
+            if (closeShareModalBtn) closeShareModalBtn.addEventListener('click', () => document.getElementById('share-link-modal').classList.add('hidden'));
+            if (exportPeriodBtn) exportPeriodBtn.addEventListener('click', exportPeriodReports);
+
             showPage('dashboard');
             mainAppView.classList.remove('hidden');
             mainAppView.classList.add('flex');
+            console.log("Main app initialized.");
         }
 
         async function initializeOperatorPage(vendorId) {
             await showOperatorSubmissionPage(vendorId);
 
-            document.getElementById('add-submission-good-btn').addEventListener('click', addSubmissionGood);
-            
+            const addGoodBtn = document.getElementById('add-submission-good-btn');
             const submissionPage = document.getElementById('operator-submission-page');
             const submissionForm = document.getElementById('submission-form');
 
-            submissionPage.addEventListener('click', e => {
-                if (e.target.classList.contains('remove-item-btn')) { e.target.closest('.submission-good-item').remove(); }
-            });
+            if (addGoodBtn) addGoodBtn.addEventListener('click', addSubmissionGood);
 
-            submissionForm.addEventListener('change', e => {
-                if (e.target.classList.contains('carbon-price-checkbox')) {
-                    const goodItem = e.target.closest('.submission-good-item');
-                    if (goodItem) {
-                        const detailsSection = goodItem.querySelector('.carbon-price-details-section');
-                        const isChecked = e.target.checked;
-                        detailsSection.classList.toggle('hidden', !isChecked);
-                        detailsSection.querySelectorAll('input').forEach(input => {
-                            if (input.readOnly) return;
-                            if (isChecked) {
-                                input.setAttribute('required', '');
-                            } else {
-                                input.removeAttribute('required');
-                            }
-                        });
+            if (submissionPage) {
+                submissionPage.addEventListener('click', e => {
+                    if (e.target.classList.contains('remove-item-btn')) {
+                        e.target.closest('.submission-good-item').remove();
                     }
-                }
-            });
-
-            submissionForm.addEventListener('input', e => {
-                const goodItem = e.target.closest('.submission-good-item');
-                if (!goodItem) return;
-
-                if (e.target.matches('[data-key="directEmissions"], [data-key="indirectEmissions"]')) {
-                    const direct = parseFloat(goodItem.querySelector('[data-key="directEmissions"]').value) || 0;
-                    const indirect = parseFloat(goodItem.querySelector('[data-key="indirectEmissions"]').value) || 0;
-                    goodItem.querySelector('[data-key="totalEmissions"]').value = (direct + indirect).toFixed(5);
-                }
-
-                if (e.target.matches('[data-cp-key="priceDue"], [data-cp-key="rebateAmount"]')) {
-                    const priceDue = parseFloat(goodItem.querySelector('[data-cp-key="priceDue"]').value) || 0;
-                    const rebateAmount = parseFloat(goodItem.querySelector('[data-cp-key="rebateAmount"]').value) || 0;
-                    goodItem.querySelector('[data-cp-key="effectivePrice"]').value = (priceDue - rebateAmount).toFixed(5);
-                }
-            });
-
-             submissionForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const goodsElements = document.querySelectorAll('.submission-good-item');
-                const formData = new FormData(e.target);
-                const data = Object.fromEntries(formData.entries());
-                const goods = [];
-
-                for (const goodEl of goodsElements) {
-                    const goodData = {};
-                    goodEl.querySelectorAll('input[data-key], select[data-key], textarea[data-key]').forEach(input => {
-                        if (input.type === 'checkbox') {
-                           goodData[input.dataset.key] = input.checked;
-                        } else if (input.type !== 'file') {
-                           goodData[input.dataset.key] = input.value;
-                        }
-                    });
-
-                    if (goodData.carbonPricePaid) {
-                        const carbonPriceData = {};
-                        goodEl.querySelectorAll('input[data-cp-key]').forEach(input => {
-                            carbonPriceData[input.dataset.cpKey] = input.value;
-                        });
-                        goodData.carbonPrice = carbonPriceData;
-                    }
-
-                    const fileInput = goodEl.querySelector('input[type="file"][data-key="supportingDocument"]');
-                    if (fileInput && fileInput.files.length > 0) {
-                        const file = fileInput.files[0];
-                        if (vendorId !== 'previewVendorId') {
-                             try {
-                                const storageRef = ref(storage, `uploads/${vendorId}/${new Date().getTime()}_${file.name}`);
-                                const snapshot = await uploadBytes(storageRef, file);
-                                goodData.supportingDocumentUrl = await getDownloadURL(snapshot.ref);
-                                goodData.supportingDocumentName = file.name;
-                            } catch (error) {
-                                console.error("File upload failed:", error);
-                                showAlert("Error uploading file. Please try again.", true);
-                                return;
-                            }
-                        } else {
-                             goodData.supportingDocumentName = file.name;
-                        }
-                    }
-                    goods.push(goodData);
-                };
-                data.goods = goods;
-                
-                if (vendorId === 'previewVendorId') {
-                    console.log("Preview submission:", data);
-                    showAlert("This is a preview. Data not submitted.");
-                    document.getElementById('submission-content').classList.add('hidden');
-                    document.getElementById('submission-success').classList.remove('hidden');
-                    return;
-                }
-
-                await addDoc(reportsCol, {
-                    period: 'Q4 2025', operatorId: vendorId, status: 'Pending Review', lastEdited: new Date().toISOString().split('T')[0], goods: data.goods, vendorData: data, declarantInfo: {}
                 });
-                
-                const vendorRef = doc(vendorsCol, vendorId);
-                await updateDoc(vendorRef, { status: 'Data Received' });
+            }
 
-                document.getElementById('submission-content').classList.add('hidden');
-                document.getElementById('submission-success').classList.remove('hidden');
-            });
+
+            if (submissionForm) {
+                 submissionForm.addEventListener('change', e => {
+                    if (e.target.classList.contains('carbon-price-checkbox')) {
+                        const goodItem = e.target.closest('.submission-good-item');
+                        if (goodItem) {
+                            const detailsSection = goodItem.querySelector('.carbon-price-details-section');
+                            const isChecked = e.target.checked;
+                            detailsSection.classList.toggle('hidden', !isChecked);
+                            // Set/remove required attribute for inputs within the details section
+                             detailsSection.querySelectorAll('input:not([readonly]), select').forEach(input => {
+                                if (isChecked) {
+                                    input.setAttribute('required', '');
+                                } else {
+                                    input.removeAttribute('required');
+                                    input.setCustomValidity(''); // Clear any previous validation errors
+                                }
+                            });
+                        }
+                    }
+                });
+
+
+                submissionForm.addEventListener('input', e => {
+                    const goodItem = e.target.closest('.submission-good-item');
+                    if (!goodItem) return;
+
+                    // Handle emissions calculation
+                    if (e.target.matches('[data-key="directEmissions"], [data-key="indirectEmissions"]')) {
+                        const directInput = goodItem.querySelector('[data-key="directEmissions"]');
+                        const indirectInput = goodItem.querySelector('[data-key="indirectEmissions"]');
+                        const totalInput = goodItem.querySelector('[data-key="totalEmissions"]');
+                        if (directInput && indirectInput && totalInput) {
+                            const direct = parseFloat(directInput.value) || 0;
+                            const indirect = parseFloat(indirectInput.value) || 0;
+                            totalInput.value = (direct + indirect).toFixed(5);
+                        }
+                    }
+
+                    // Handle carbon price calculation
+                    if (e.target.matches('[data-cp-key="priceDue"], [data-cp-key="rebateAmount"]')) {
+                        const priceDueInput = goodItem.querySelector('[data-cp-key="priceDue"]');
+                        const rebateAmountInput = goodItem.querySelector('[data-cp-key="rebateAmount"]');
+                        const effectivePriceInput = goodItem.querySelector('[data-cp-key="effectivePrice"]');
+                         if(priceDueInput && rebateAmountInput && effectivePriceInput) {
+                            const priceDue = parseFloat(priceDueInput.value) || 0;
+                            const rebateAmount = parseFloat(rebateAmountInput.value) || 0;
+                            effectivePriceInput.value = (priceDue - rebateAmount).toFixed(5);
+                        }
+                    }
+                });
+
+
+                 submissionForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    console.log("Submit button clicked");
+                    const submitBtn = document.getElementById('submit-operator-data-btn');
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting...';
+
+
+                    const goodsElements = document.querySelectorAll('.submission-good-item');
+                    const formData = new FormData(e.target);
+                    // Extract installation details (excluding files initially)
+                    const installationData = {};
+                    for (let [key, value] of formData.entries()) {
+                         if (!key.startsWith('goods[') && key !== 'supportingDocument') { // Adjust based on actual naming if needed
+                           installationData[key] = value;
+                        }
+                    }
+
+
+                    const goods = [];
+                    let fileUploadError = false;
+
+                    for (const [index, goodEl] of goodsElements.entries()) {
+                        const goodData = {};
+                        // Get primary good data (non-file inputs)
+                        goodEl.querySelectorAll('input[data-key]:not([type="file"]), select[data-key], textarea[data-key]').forEach(input => {
+                            if (input.type === 'checkbox') {
+                               goodData[input.dataset.key] = input.checked;
+                            } else {
+                               goodData[input.dataset.key] = input.value;
+                            }
+                        });
+
+
+                        // Get carbon price data if checkbox is checked
+                         if (goodData.carbonPricePaid) {
+                            goodData.carbonPrice = {};
+                            goodEl.querySelectorAll('input[data-cp-key]').forEach(input => {
+                                goodData.carbonPrice[input.dataset.cpKey] = input.value;
+                            });
+                        }
+
+
+                        // Handle file upload
+                        const fileInput = goodEl.querySelector('input[type="file"][data-key="supportingDocument"]');
+                        if (fileInput && fileInput.files.length > 0) {
+                            const file = fileInput.files[0];
+                            if (vendorId === 'previewVendorId') {
+                                 goodData.supportingDocumentName = file.name; // For preview
+                            } else if (storage) { // Ensure storage is initialized
+                                 try {
+                                    // Sanitize filename (optional but recommended)
+                                    const safeFileName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+                                    const storageRef = ref(storage, `uploads/${vendorId}/${Date.now()}_${safeFileName}`);
+                                    const snapshot = await uploadBytes(storageRef, file);
+                                    goodData.supportingDocumentUrl = await getDownloadURL(snapshot.ref);
+                                    goodData.supportingDocumentName = file.name;
+                                     console.log(`File uploaded for good ${index + 1}: ${goodData.supportingDocumentUrl}`);
+                                } catch (error) {
+                                    console.error(`File upload failed for good ${index + 1}:`, error);
+                                    showAlert(`Error uploading file for product ${index + 1}. Please try again. Error: ${error.code || error.message}`, true);
+                                    fileUploadError = true;
+                                    break; // Stop processing further goods if one upload fails
+                                }
+                            } else {
+                                console.error("Firebase Storage is not initialized.");
+                                showAlert("File storage service is unavailable. Cannot upload document.", true);
+                                fileUploadError = true;
+                                break;
+                            }
+                        }
+                        goods.push(goodData);
+                    };
+
+
+                    // Only proceed if file uploads were successful (or not applicable)
+                     if (fileUploadError) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Submit All Data';
+                        return; // Stop submission
+                    }
+
+
+                    // Prevent submission for mock vendor in preview
+                    if (vendorId === 'previewVendorId') {
+                        console.log("Preview submission data:", { installationData, goods });
+                        showAlert("This is a preview. Data not submitted.");
+                        document.getElementById('submission-content').classList.add('hidden');
+                        document.getElementById('submission-success').classList.remove('hidden');
+                         submitBtn.disabled = false;
+                         submitBtn.textContent = 'Submit All Data';
+                        return;
+                    }
+
+
+                    // Submit data to Firestore
+                     if (reportsCol && vendorsCol) { // Ensure collections are initialized
+                        try {
+                             await addDoc(reportsCol, {
+                                period: 'Q4 2025', // Consider making this dynamic or selectable
+                                operatorId: vendorId,
+                                status: 'Pending Review',
+                                lastEdited: new Date().toISOString().split('T')[0],
+                                goods: goods, // Array of good data including file URLs if any
+                                vendorData: installationData, // Installation details
+                                declarantInfo: {} // Placeholder for declarant info added later
+                            });
+
+
+                            // Update vendor status
+                            const vendorRef = doc(vendorsCol, vendorId);
+                            await updateDoc(vendorRef, { status: 'Data Received' });
+
+                            console.log("Report submitted successfully.");
+                            document.getElementById('submission-content').classList.add('hidden');
+                            document.getElementById('submission-success').classList.remove('hidden');
+                        } catch (error) {
+                            console.error("Error submitting report to Firestore:", error);
+                            showAlert(`Error submitting data. Please try again. Error: ${error.message}`, true);
+                        } finally {
+                             submitBtn.disabled = false;
+                             submitBtn.textContent = 'Submit All Data';
+                        }
+                    } else {
+                        console.error("Firestore collections not initialized.");
+                        showAlert("Database connection error. Cannot submit data.", true);
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Submit All Data';
+                    }
+                });
+            }
+             console.log("Operator page initialized.");
         }
 
+
+        // --- DOMContentLoaded ---
         document.addEventListener('DOMContentLoaded', async function() {
+            console.log("DOM Loaded. Setting up Firebase...");
             const success = await setupFirebaseAndListeners();
-            if (!success) return;
-            
+
+
+            if (!success) {
+                 console.error("Firebase setup failed. Halting further initialization.");
+                 document.getElementById('loading-overlay').style.display = 'none';
+                 // Error message already shown in setupFirebaseAndListeners
+                return;
+            }
+            console.log("Firebase setup successful.");
+
+
             const urlParams = new URLSearchParams(window.location.search);
             const vendorIdFromUrl = urlParams.get('vendor');
 
             if (vendorIdFromUrl) {
+                console.log(`Vendor ID found in URL: ${vendorIdFromUrl}. Initializing operator page.`);
                 initializeOperatorPage(vendorIdFromUrl);
             } else {
+                 console.log("No Vendor ID in URL. Initializing main app.");
                 initializeMainApp();
             }
-            
+
             document.getElementById('loading-overlay').style.display = 'none';
+             console.log("Initialization complete.");
         });
     </script>
 </body>
