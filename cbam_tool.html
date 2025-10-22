@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBAM Reporting Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-icon {
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-icon.active {
+            background-color: #14B8A6; /* teal-500 */
+        }
+        .sidebar-icon:not(.active):hover {
+            background-color: #374151; /* gray-700 */
+            transform: scale(1.1);
+        }
+        .form-section {
+            scroll-margin-top: 80px;
+        }
+        .modal-backdrop {
+            background-color: rgba(0,0,0,0.5);
+            transition: opacity 0.3s ease-in-out;
+        }
+        .form-section-title {
+            @apply text-xl font-semibold text-gray-800 border-b pb-3 mb-4;
+        }
+        .review-modal-content {
+            max-height: 80vh;
+        }
+         input:invalid, select:invalid {
+            border-color: #EF4444; /* red-500 */
+        }
+        label.mandatory::after {
+            content: ' *';
+            color: #EF4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Loading Spinner -->
+    <div id="loading-overlay" class="fixed inset-0 bg-gray-100 flex items-center justify-center z-[100]">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-teal-500"></div>
+    </div>
+
+    <!-- Main Application View -->
+    <div id="main-app" class="flex h-screen hidden">
+        <!-- Sidebar -->
+        <aside class="w-20 bg-gray-800 text-white flex flex-col items-center py-6 space-y-8">
+            <div class="text-2xl font-bold text-teal-400">C</div>
+            <nav id="sidebar-nav" class="flex flex-col items-center space-y-6">
+                <button onclick="showPage('dashboard')" class="p-3 rounded-lg sidebar-icon active" title="Dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                </button>
+                <button onclick="showPage('vendors')" class="p-3 rounded-lg sidebar-icon" title="Suppliers">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                </button>
+                 <button onclick="showPage('settings')" class="p-3 rounded-lg sidebar-icon" title="Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-8 overflow-y-auto">
+            <div id="dashboard-page" class="page-content">
+                 <header class="mb-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">CBAM Dashboard</h1>
+                        <p class="text-gray-600 mt-1">Overview of your quarterly reports and compliance status.</p>
+                    </div>
+                </header>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md flex items-center space-x-4"><div class="p-3 bg-red-100 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><div><p class="text-gray-500 text-sm">Next Deadline</p><p id="dashboard-deadline" class="text-2xl font-bold">-- days</p></div></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex items-center space-x-4"><div class="p-3 bg-orange-100 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg></div><div><p class="text-gray-500 text-sm">Pending Review</p><p id="dashboard-pending-count" class="text-2xl font-bold">0</p></div></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex items-center space-x-4"><div class="p-3 bg-green-100 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><div><p class="text-gray-500 text-sm">Reports Submitted</p><p id="dashboard-submitted-count" class="text-2xl font-bold">0</p></div></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex items-center space-x-4"><div class="p-3 bg-blue-100 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg></div><div><p class="text-gray-500 text-sm">Active Suppliers</p><p id="dashboard-vendor-count" class="text-2xl font-bold">0</p></div></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md mb-8 flex items-center space-x-4">
+                    <div class="p-3 bg-teal-100 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v4.25a2.25 2.25 0 004.5 0v-4.25a2.25 2.25 0 00-4.5 0zM12.5 9.75v7.5a1.75 1.75 0 01-3.5 0v-7.5a1.75 1.75 0 013.5 0z" /></svg></div>
+                    <div><p class="text-gray-500 text-sm">Total Emissions (Submitted for Q4 2025)</p><p id="total-emissions" class="text-2xl font-bold">0 tCO2e</p></div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md mt-6">
+                    <div class="p-6 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <h2 class="text-xl font-semibold">Quarterly Reports</h2>
+                        <div class="flex items-center space-x-2">
+                             <input type="text" id="report-search" placeholder="Search reports..." class="rounded-md border-gray-300 shadow-sm text-sm">
+                             <select id="report-period-filter" class="rounded-md border-gray-300 shadow-sm text-sm">
+                                <option value="All">All Periods</option>
+                                <option>Q4 2025</option>
+                                <option>Q3 2025</option>
+                             </select>
+                             <button id="export-period-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition text-sm">Export Period</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto"><table class="w-full text-left"><thead class="bg-gray-50"><tr><th class="p-4 font-semibold">Reporting Period</th><th class="p-4 font-semibold">Operator</th><th class="p-4 font-semibold">Status</th><th class="p-4 font-semibold">Total Goods</th><th class="p-4 font-semibold">Last Edited</th><th class="p-4 font-semibold">Actions</th></tr></thead><tbody id="reports-table-body" class="divide-y divide-gray-200"></tbody></table></div>
+                </div>
+            </div>
+            <div id="vendors-page" class="page-content hidden">
+                <header class="mb-8 flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">Suppliers & Installations</h1>
+                        <p class="text-gray-600 mt-1">Manage your list of operators and their production sites.</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <input type="file" id="import-csv-input" class="hidden" accept=".csv">
+                        <button id="import-vendors-btn" class="bg-green-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-600 transition">Import Suppliers</button>
+                        <button id="download-vendors-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition">Download Supplier Data</button>
+                        <button id="add-vendor-btn" class="bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition">Add a new supplier</button>
+                    </div>
+                </header>
+                 <div class="mb-4"><input type="text" id="vendor-search" placeholder="Search suppliers..." class="w-full md:w-1/3 rounded-md border-gray-300 shadow-sm"></div>
+                <div class="bg-white rounded-xl shadow-md"><div class="overflow-x-auto"><table class="w-full text-left"><thead class="bg-gray-50"><tr><th class="p-4 font-semibold">Operator Name</th><th class="p-4 font-semibold">Installation Name</th><th class="p-4 font-semibold">Country</th><th class="p-4 font-semibold">Status</th><th class="p-4 font-semibold">Actions</th></tr></thead><tbody id="vendor-list-body" class="divide-y divide-gray-200"></tbody></table></div></div>
+            </div>
+            <div id="settings-page" class="page-content hidden">
+                 <header class="mb-8"><h1 class="text-3xl font-bold text-gray-900">Settings</h1><p class="text-gray-600 mt-1">Configure your default application settings.</p></header>
+                 <div class="bg-white p-6 rounded-xl shadow-md max-w-2xl">
+                    <h2 class="form-section-title">Your Company Information</h2>
+                    <div class="space-y-4">
+                        <div><label for="setting-declarant-name" class="block text-sm font-medium text-gray-700">Reporting Declarant Name</label><input type="text" id="setting-declarant-name" placeholder="Your company name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500"></div>
+                        <div><label for="setting-eori-number" class="block text-sm font-medium text-gray-700">Declarant EORI Number</label><input type="text" id="setting-eori-number" placeholder="Your EORI number" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500"></div>
+                    </div>
+                     <div class="mt-6 flex justify-end">
+                        <button id="save-settings-btn" class="bg-teal-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-teal-600 transition">Save Settings</button>
+                    </div>
+                 </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Operator Submission Page (External View) -->
+    <div id="operator-submission-page" class="hidden bg-gray-50">
+        <header class="bg-gray-800 p-4 shadow-md"><h1 class="text-xl font-bold text-white">CBAM Emissions Data Submission</h1></header>
+        <main class="p-4 md:p-8 max-w-6xl mx-auto">
+            <form id="submission-form">
+                <div id="submission-content">
+                    <div class="bg-white p-6 rounded-xl shadow-md mb-6"><h2 class="text-2xl font-bold text-gray-900">Data Request for <span id="submission-operator-name" class="text-teal-600"></span></h2><p class="text-gray-600 mt-1">Please provide the following emissions data for your installation: <strong id="submission-installation-name" class="text-teal-600"></strong>.</p></div>
+                    
+                    <div class="space-y-6">
+                        <details class="bg-white p-4 rounded-xl shadow-md open" open><summary class="text-lg font-semibold cursor-pointer">1. Installation Details</summary>
+                            <div class="border-t mt-4 pt-4 space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-medium text-gray-700 mandatory">Installation Name</label><input type="text" name="install_name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                    <div><label class="block text-sm font-medium text-gray-700">Unique Installation ID</label><input type="text" name="install_id" placeholder="e.g. Site-specific ID" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                     <div><label class="block text-sm font-medium text-gray-700 mandatory">Country (2-digit code)</label><input type="text" name="install_country" required placeholder="e.g. CN" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                     <div><label class="block text-sm font-medium text-gray-700">UN/LOCODE</label><input type="text" name="install_locode" placeholder="e.g. CNSHA" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                     <div><label class="block text-sm font-medium text-gray-700">Postcode</label><input type="text" name="install_postcode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-medium text-gray-700 mandatory">Street & Number</label><input type="text" name="install_street" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                     <div><label class="block text-sm font-medium text-gray-700 mandatory">City</label><input type="text" name="install_city" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                </div>
+                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-medium text-gray-700">Latitude</label><input type="text" name="install_lat" placeholder="e.g. 31.2304" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                    <div><label class="block text-sm font-medium text-gray-700">Longitude</label><input type="text" name="install_lon" placeholder="e.g. 121.4737" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-medium text-gray-700 mandatory">Reporting Period Start</label><input type="date" name="report_start_date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                    <div><label class="block text-sm font-medium text-gray-700 mandatory">Reporting Period End</label><input type="date" name="report_end_date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-white p-4 rounded-xl shadow-md open" open><summary class="text-lg font-semibold cursor-pointer">2. Products / Goods Details</summary><div class="border-t mt-4 pt-4 space-y-6"><div id="submission-goods-list"></div><button type="button" id="add-submission-good-btn" class="mt-4 w-full bg-teal-100 text-teal-800 px-4 py-2 rounded-lg font-semibold hover:bg-teal-200 transition">Add Product</button></div></details>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <button type="submit" id="submit-operator-data-btn" class="bg-teal-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-600 transition text-lg">Submit All Data</button>
+                    </div>
+                </div>
+            </form>
+             <div id="submission-success" class="hidden text-center bg-green-100 p-10 rounded-xl shadow-md"><h2 class="text-2xl font-bold text-green-800">Thank You!</h2><p class="mt-2 text-gray-700">Your emissions data has been submitted successfully and is now pending review.</p><button onclick="showMainApp()" class="mt-6 bg-gray-600 text-white px-4 py-2 rounded-lg text-sm">Return to Main App (Demo)</button></div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="vendor-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg m-4">
+            <div class="p-6 border-b">
+                <h2 id="vendor-modal-title" class="text-xl font-semibold">Add New Supplier</h2>
+            </div>
+            <form id="vendor-form">
+                <div class="p-6 space-y-4">
+                    <input type="hidden" id="vendor-id">
+                    <div class="space-y-4">
+                        <label class="block"><span class="text-sm font-medium text-gray-700">Supplier Name (Operator)</span><input type="text" id="operator-name" required placeholder="e.g., Shanghai Steel Co." class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></label>
+                        <label class="block"><span class="text-sm font-medium text-gray-700">Installation Name</span><input type="text" id="installation-name" required placeholder="e.g., Baoshan Production Plant" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></label>
+                        <label class="block"><span class="text-sm font-medium text-gray-700">Country Code</span><input type="text" id="vendor-country" required placeholder="e.g., CN" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></label>
+                        <label class="block"><span class="text-sm font-medium text-gray-700">Contact Name</span><input type="text" id="contact-name" placeholder="John Doe" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></label>
+                        <label class="block"><span class="text-sm font-medium text-gray-700">Contact Email</span><input type="email" id="contact-email" placeholder="john.doe@example.com" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></label>
+                    </div>
+                </div>
+                <div class="p-4 bg-gray-50 flex justify-end space-x-3 rounded-b-xl">
+                    <button type="button" id="cancel-vendor-btn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">Cancel</button>
+                    <button type="button" id="save-vendor-btn" class="bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition">Save Supplier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="share-link-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop" data-vendor-id="">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl m-4">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-semibold">Prepare Supplier Email</h2>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-semibold text-gray-800 mb-2">1. Add CN Codes</h3>
+                        <p class="text-sm text-gray-600 mb-4">Add codes to generate the email.</p>
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="cn-code-input" placeholder="Enter CN Code" class="flex-grow rounded-md border-gray-300 shadow-sm">
+                            <button type="button" id="add-cn-code-btn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">Add</button>
+                        </div>
+                        <div class="mt-4">
+                            <h4 class="text-sm font-medium text-gray-700">Codes to Request:</h4>
+                            <ul id="cn-code-list" class="mt-2 space-y-1 text-sm text-gray-800 max-h-32 overflow-y-auto"></ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 mb-2">2. Manually Copy and Paste</h3>
+                        <p class="text-sm text-gray-600 mb-4">Use the buttons to copy each part into your email client.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <input type="text" id="email-recipient" readonly class="w-full bg-gray-100 border-gray-300 rounded-md p-2 text-sm">
+                                <button type="button" onclick="copyForEmail('email-recipient', this)" class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition text-sm">Copy</button>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <input type="text" id="email-subject" readonly class="w-full bg-gray-100 border-gray-300 rounded-md p-2 text-sm">
+                                <button type="button" onclick="copyForEmail('email-subject', this)" class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition text-sm">Copy</button>
+                            </div>
+                            <div>
+                                <textarea id="email-body-preview" readonly rows="6" class="w-full bg-gray-100 border-gray-300 rounded-md p-2 text-sm"></textarea>
+                                <button type="button" onclick="copyForEmail('email-body-preview', this)" class="w-full mt-2 bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition">Copy Body</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-gray-50 flex justify-end">
+                <button type="button" id="close-share-modal-btn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">Close</button>
+            </div>
+        </div>
+    </div>
+    <div id="review-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop"><div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl m-4"><div id="review-modal-header" class="p-6 border-b"><h2 class="text-xl font-semibold">Review Vendor Submission</h2></div><div class="p-6 overflow-y-auto review-modal-content"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="space-y-4"><h3 class="font-semibold text-lg text-gray-800 border-b pb-2">Data Submitted by Vendor</h3><div id="review-vendor-data" class="text-sm text-gray-700 space-y-3"></div></div><div class="space-y-4 bg-gray-50 p-4 rounded-lg"><h3 class="font-semibold text-lg text-gray-800 border-b pb-2">Declarant Information</h3><p id="review-prompt-text" class="text-sm text-gray-600">Please add your internal references before final submission.</p><input type="hidden" id="review-report-id"><div><label class="block text-sm font-medium text-gray-700">Invoice Number</label><input type="text" id="review-invoice-number" required placeholder="e.g., 7224843" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div><div><label class="block text-sm font-medium text-gray-700">SAD Reference Number</label><input type="text" id="review-sad-reference" placeholder="SAD document reference" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div><div><label class="block text-sm font-medium text-gray-700">Representative Name</label><input type="text" id="review-rep-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div><div><label class="block text-sm font-medium text-gray-700">Representative ID</label><input type="text" id="review-rep-id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div></div></div></div><div class="p-4 bg-gray-50 flex justify-end space-x-3 rounded-b-xl"><button id="cancel-review-btn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">Cancel</button><button id="final-submit-btn" class="bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition">Final Submit</button></div></div></div>
+    
+    <!-- Custom Modals -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden modal-backdrop">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm m-4">
+            <div class="p-6">
+                <h3 id="confirm-modal-title" class="text-lg font-semibold text-gray-900">Are you sure?</h3>
+                <p id="confirm-modal-text" class="mt-2 text-sm text-gray-600">This action cannot be undone.</p>
+            </div>
+            <div class="p-4 bg-gray-50 flex justify-end space-x-3 rounded-b-xl">
+                <button type="button" id="confirm-modal-cancel" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">Cancel</button>
+                <button type="button" id="confirm-modal-ok" class="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+    <div id="alert-modal" class="fixed top-5 right-5 z-[100] hidden animate-pulse">
+        <div id="alert-modal-content" class="text-white rounded-lg shadow-lg p-4 flex items-center space-x-3">
+             <span id="alert-modal-text"></span>
+             <button id="alert-modal-close" class="font-bold text-xl ml-4">&times;</button>
+        </div>
+    </div>
+
+
+    <!-- Templates -->
+    <template id="submission-good-template">
+        <div class="submission-good-item border-2 border-gray-200 p-4 rounded-lg bg-white relative">
+             <button type="button" class="remove-item-btn absolute -top-3 -right-3 bg-red-500 text-white rounded-full h-7 w-7 flex items-center justify-center font-bold">&times;</button>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div><label class="block text-sm font-medium text-gray-700 mandatory">CN Code</label><input type="text" data-key="cnCode" placeholder="e.g. 76011000" pattern="\d{8,10}" title="Enter an 8 to 10 digit CN code" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                    <div><label class="block text-sm font-medium text-gray-700 mandatory">Net Weight (Tonnes)</label><input type="number" step="any" min="0" data-key="netWeight" required placeholder="e.g., 23.286" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                     <div><label class="block text-sm font-medium text-gray-700 mandatory">Country of Origin</label><input type="text" data-key="countryOfOrigin" required placeholder="e.g. CN" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <div><label class="block text-sm font-medium text-gray-700">Product name</label><input type="text" data-key="productName" placeholder="(e.g. on invoices)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                    <div><label class="block text-sm font-medium text-gray-700">Type of goods</label><input type="text" data-key="goodsType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                </div>
+                <div><label class="block text-sm font-medium text-gray-700">Production process from which the product arise</label><input type="text" data-key="productionProcess" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <div><label class="block text-sm font-medium text-gray-700">Source of electricity</label><input type="text" data-key="electricitySource" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                    <div><label class="block text-sm font-medium text-gray-700">Embedded electricity (MWH/t)</label><input type="number" step="any" min="0" data-key="embeddedElectricity" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                </div>
+                 <div>
+                    <label class="block text-sm font-medium text-gray-700">Notes</label>
+                    <textarea data-key="notes" rows="3" placeholder="Add any relevant notes for this product..." class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
+                </div>
+                 <div>
+                    <label class="block text-sm font-medium text-gray-700">Supporting Document (PDF only)</label>
+                    <input type="file" data-key="supportingDocument" accept=".pdf" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100"/>
+                </div>
+                <details class="bg-gray-50 p-2 rounded-md open" open><summary class="font-medium cursor-pointer">Emissions Details</summary><div class="mt-2 pt-2 border-t space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium text-gray-700 mandatory">Specific Direct Emissions (tCO2e/tonne)</label><input type="number" step="any" min="0" data-key="directEmissions" required class="emission-input mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                        <div><label class="block text-sm font-medium text-gray-700 mandatory">Specific Indirect Emissions (tCO2e/tonne)</label><input type="number" step="any" min="0" data-key="indirectEmissions" required class="emission-input mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div><label class="block text-sm font-medium text-gray-700">Total Specific Emissions (tCO2e/tonne)</label><input type="number" data-key="totalEmissions" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100"></div>
+                         <div><label class="block text-sm font-medium text-gray-700">Methodology for Direct Emissions</label><select data-key="directMethodology" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"><option>EU Method 1 (Calculation)</option><option>EU Method 2 (Measurement)</option><option>Other</option></select></div>
+                     </div>
+                </div></details>
+                <details class="bg-gray-50 p-2 rounded-md"><summary class="font-medium cursor-pointer">Carbon Price Details</summary>
+                    <div class="mt-2 pt-2 border-t">
+                        <div class="flex items-center mb-4">
+                            <input type="checkbox" data-key="carbonPricePaid" class="h-4 w-4 text-teal-600 border-gray-300 rounded carbon-price-checkbox">
+                            <label class="ml-2 text-sm font-medium">Was a carbon price paid for this good?</label>
+                        </div>
+                        <div class="carbon-price-details-section hidden space-y-4 pt-4 border-t mt-4">
+                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                                <div><label class="block text-sm font-medium text-gray-700">Type of instrument (carbon pricing)</label><input type="text" data-cp-key="instrumentType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Currency</label><input type="text" data-cp-key="currency" placeholder="e.g. EUR" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                
+                                <div class="md:col-span-2 border-t pt-4 mt-2"><h4 class="font-medium text-gray-800">Carbon Price Due</h4></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Share of total embedded emissions covered by the carbon price</label><input type="number" step="any" min="0" max="100" data-cp-key="shareCovered" placeholder="%" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Embedded emissions covered by the carbon price</label><input type="number" step="any" min="0" data-cp-key="emissionsCovered" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Carbon price (CP) due (per produced t or MWh)</label><input type="number" step="any" min="0" data-cp-key="priceDue" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                
+                                <div class="md:col-span-2 border-t pt-4 mt-2"><h4 class="font-medium text-gray-800">Rebates</h4></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Type of rebate</label><input type="text" data-cp-key="rebateType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Share of embedded emissions covered by the rebate</label><input type="number" step="any" min="0" max="100" data-cp-key="rebateShare" placeholder="%" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Embedded emissions covered by rebate</label><input type="number" step="any" min="0" data-cp-key="rebateEmissionsCovered" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Amount of rebate (per produced t or MWh)</label><input type="number" step="any" min="0" data-cp-key="rebateAmount" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                
+                                <div class="md:col-span-2 border-t pt-4 mt-2"><h4 class="font-medium text-gray-800">Result</h4></div>
+                                <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700">Result: Effective CP due (per produced t or MWh)</label><input type="number" step="any" data-cp-key="effectivePrice" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </template>
+
+
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc, updateDoc, getDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // --- FIREBASE CONFIG & SETUP ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyBFueJGpfJj1DN9TRAYRrKJdcVTZbDtiME",
+            authDomain: "amscbam-64cd8.firebaseapp.com",
+            projectId: "amscbam-64cd8",
+            storageBucket: "amscbam-64cd8.appspot.com",
+            messagingSenderId: "513978793979",
+            appId: "1:513978793979:web:b638118c8c7bc0b576155e"
+        };
+        const staticAppId = 'cbam-reporting-tool-app';
+        
+        let app, db, auth, storage;
+        let vendorsCol, reportsCol;
+
+        // --- STATE MANAGEMENT ---
+        let appSettings = { declarantName: '', eoriNumber: '' };
+        let vendors = [];
+        let reports = [];
+        const CBAM_PREFIXES = ['2523', '2716', '2804', '2808', '2814', '2834', '3102', '3105', '72', '73', '76'];
+        
+        // --- UI ELEMENTS & VIEWS ---
+        const mainAppView = document.getElementById('main-app');
+        const operatorSubmissionView = document.getElementById('operator-submission-page');
+
+        // --- CUSTOM MODAL FUNCTIONS ---
+        function showAlert(message, isError = false) {
+            const modal = document.getElementById('alert-modal');
+            const content = document.getElementById('alert-modal-content');
+            document.getElementById('alert-modal-text').textContent = message;
+            
+            content.classList.toggle('bg-red-500', isError);
+            content.classList.toggle('bg-teal-500', !isError);
+
+            modal.classList.remove('hidden');
+            let timer = setTimeout(() => modal.classList.add('hidden'), 4000);
+            
+            document.getElementById('alert-modal-close').onclick = () => {
+                modal.classList.add('hidden');
+                clearTimeout(timer);
+            };
+        }
+
+        function showConfirm(title, text, onOk) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-text').textContent = text;
+            modal.classList.remove('hidden');
+
+            const okBtn = document.getElementById('confirm-modal-ok');
+            const cancelBtn = document.getElementById('confirm-modal-cancel');
+
+            const close = () => modal.classList.add('hidden');
+            
+            okBtn.onclick = () => {
+                onOk();
+                close();
+            };
+            cancelBtn.onclick = close;
+        }
+
+        // --- PAGE & VIEW NAVIGATION ---
+        window.showPage = function(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+
+            document.querySelectorAll('.sidebar-icon').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.getAttribute('onclick').includes(pageId)) { btn.classList.add('active'); }
+            });
+        }
+        
+        window.showMainApp = function() {
+            operatorSubmissionView.classList.add('hidden');
+            mainAppView.classList.remove('hidden');
+            mainAppView.classList.add('flex');
+            renderDashboard();
+        }
+
+        async function showOperatorSubmissionPage(vendorId) {
+            let vendor;
+            const appId = typeof __app_id !== 'undefined' ? __app_id : staticAppId;
+
+            if (vendorId === 'previewVendorId') {
+                vendor = {
+                    operatorName: 'Mock Supplier Inc.',
+                    installationName: 'Main Factory'
+                };
+            } else {
+                const vendorRef = doc(db, `/artifacts/${appId}/public/data/vendors`, vendorId);
+                const vendorSnap = await getDoc(vendorRef);
+
+                if (!vendorSnap.exists()) {
+                    document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Invalid Supplier Link</h1><p>The provided link is not valid or has expired. Please contact the sender.</p></div>`;
+                    return;
+                };
+                vendor = vendorSnap.data();
+            }
+
+            document.getElementById('submission-form').reset();
+            document.getElementById('submission-content').classList.remove('hidden');
+            document.getElementById('submission-success').classList.add('hidden');
+            document.getElementById('submission-operator-name').textContent = vendor.operatorName;
+            document.getElementById('submission-installation-name').textContent = vendor.installationName;
+            
+            document.getElementById('submission-goods-list').innerHTML = '';
+            addSubmissionGood(); 
+
+            mainAppView.classList.add('hidden');
+            mainAppView.classList.remove('flex');
+            operatorSubmissionView.classList.remove('hidden');
+        }
+
+        // --- DASHBOARD RENDERING ---
+        function renderDashboard() {
+            renderDashboardStats();
+            renderReportsTable();
+        }
+
+        function renderDashboardStats() {
+            document.getElementById('dashboard-pending-count').textContent = reports.filter(r => r.status === 'Pending Review').length;
+            document.getElementById('dashboard-submitted-count').textContent = reports.filter(r => r.status === 'Submitted').length;
+            document.getElementById('dashboard-vendor-count').textContent = vendors.length;
+
+            const deadline = new Date('2026-01-31');
+            const today = new Date();
+            const diffTime = deadline - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('dashboard-deadline').textContent = `${diffDays} days`;
+
+            const currentPeriod = "Q4 2025";
+            const submittedReportsThisPeriod = reports.filter(r => r.status === 'Submitted' && r.period === currentPeriod);
+            let totalEmissions = 0;
+            submittedReportsThisPeriod.forEach(report => {
+                (report.goods || []).forEach(good => {
+                    const weight = parseFloat(good.netWeight) || 0;
+                    const direct = parseFloat(good.directEmissions) || 0;
+                    const indirect = parseFloat(good.indirectEmissions) || 0;
+                    totalEmissions += (direct + indirect) * weight;
+                });
+            });
+            document.getElementById('total-emissions').textContent = `${totalEmissions.toFixed(3)} tCO2e`;
+        }
+
+        function renderReportsTable(searchTerm = '') {
+            const tableBody = document.getElementById('reports-table-body');
+            tableBody.innerHTML = '';
+            
+            const filteredReports = reports.filter(report => {
+                const operator = vendors.find(v => v.id === report.operatorId);
+                const searchString = `${report.period} ${operator ? operator.operatorName : ''} ${report.status}`.toLowerCase();
+                return searchString.includes(searchTerm.toLowerCase());
+            });
+
+            if (filteredReports.length === 0) {
+                 tableBody.innerHTML = `<tr><td colspan="6" class="text-center p-6 text-gray-500">No reports found.</td></tr>`;
+                 return;
+            }
+            filteredReports.forEach(report => {
+                const operator = vendors.find(v => v.id === report.operatorId);
+                const row = document.createElement('tr');
+                let statusBadge = '', actions = '';
+
+                switch(report.status) {
+                    case 'Pending Review':
+                        statusBadge = `<span class="px-3 py-1 text-xs font-medium rounded-full bg-orange-100 text-orange-800">Pending Review</span>`;
+                        actions = `<button class="text-teal-600 hover:underline" onclick="openReviewModal('${report.id}')">Review</button>`;
+                        break;
+                    case 'Submitted':
+                         statusBadge = `<span class="px-3 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">Submitted</span>`;
+                         actions = `<button class="text-blue-600 hover:underline" onclick="exportReportAsCSV('${report.id}')">Export</button> <button class="text-gray-600 hover:underline" onclick="openReviewModal('${report.id}', true)">View</button>`;
+                         break;
+                }
+                row.innerHTML = `<td class="p-4 font-medium">${report.period}</td><td class="p-4">${operator ? operator.operatorName : 'N/A'}</td><td class="p-4">${statusBadge}</td><td class="p-4">${(report.goods || []).length}</td><td class="p-4">${report.lastEdited}</td><td class="p-4 space-x-2">${actions}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // --- VENDOR MANAGEMENT ---
+        function renderVendors(searchTerm = '') {
+            const vendorListBody = document.getElementById('vendor-list-body');
+            vendorListBody.innerHTML = '';
+
+            const filteredVendors = vendors.filter(vendor => {
+                const searchString = `${vendor.operatorName} ${vendor.installationName} ${vendor.country}`.toLowerCase();
+                return searchString.includes(searchTerm.toLowerCase());
+            });
+
+            if (filteredVendors.length === 0) {
+                vendorListBody.innerHTML = `<tr><td colspan="5" class="text-center p-6 text-gray-500">No suppliers found.</td></tr>`;
+            } else {
+                filteredVendors.forEach(v => {
+                    const row = document.createElement('tr');
+                    const statusBadge = v.status === 'Data Received' ? `<span class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">Data Received</span>` : `<span class="px-2 py-1 text-xs font-medium rounded-full bg-gray-200 text-gray-800">Awaiting Data</span>`;
+                    row.innerHTML = `<td class="p-4 font-medium">${v.operatorName}</td><td class="p-4">${v.installationName}</td><td class="p-4">${v.country}</td><td class="p-4">${statusBadge}</td><td class="p-4 space-x-2"><button class="text-blue-600 hover:underline" onclick="shareLink('${v.id}')">Share Link</button><button class="text-teal-600 hover:underline" onclick="editVendor('${v.id}')">Edit</button><button class="text-red-600 hover:underline" onclick="deleteVendor('${v.id}')">Delete</button></td>`;
+                    vendorListBody.appendChild(row);
+                });
+            }
+        }
+
+        function openVendorModal(vendorId = null) {
+            const vendorModal = document.getElementById('vendor-modal');
+            document.getElementById('vendor-form').reset();
+            document.getElementById('vendor-id').value = vendorId || '';
+
+            if (vendorId) {
+                const vendor = vendors.find(v => v.id === vendorId);
+                document.getElementById('vendor-modal-title').textContent = 'Edit Supplier';
+                document.getElementById('operator-name').value = vendor.operatorName;
+                document.getElementById('installation-name').value = vendor.installationName;
+                document.getElementById('vendor-country').value = vendor.country;
+                document.getElementById('contact-name').value = vendor.contactName || '';
+                document.getElementById('contact-email').value = vendor.contactEmail || '';
+            } else {
+                document.getElementById('vendor-modal-title').textContent = 'Add New Supplier';
+            }
+            vendorModal.classList.remove('hidden');
+        }
+
+        function closeVendorModal() { 
+            document.getElementById('vendor-modal').classList.add('hidden');
+        }
+
+        async function saveVendor() {
+            const id = document.getElementById('vendor-id').value;
+            const vendorData = { operatorName: document.getElementById('operator-name').value, installationName: document.getElementById('installation-name').value, country: document.getElementById('vendor-country').value, contactName: document.getElementById('contact-name').value, contactEmail: document.getElementById('contact-email').value };
+
+            if (id) {
+                const vendorRef = doc(vendorsCol, id);
+                await updateDoc(vendorRef, vendorData);
+            } else {
+                vendorData.status = 'Awaiting Data';
+                await addDoc(vendorsCol, vendorData);
+            }
+            closeVendorModal();
+        }
+
+        window.editVendor = (id) => openVendorModal(id);
+        window.deleteVendor = (id) => { 
+            showConfirm('Delete Supplier?', 'Are you sure you want to delete this supplier? This action is permanent.', async () => {
+                 await deleteDoc(doc(vendorsCol, id));
+            });
+        }
+
+        // --- SHARE LINK MODAL ---
+        function updateEmailPreview() {
+            const body = getEmailBody(false);
+            document.getElementById('email-body-preview').value = body;
+            const shareLinkModal = document.getElementById('share-link-modal');
+            const vendorId = shareLinkModal.dataset.vendorId;
+            const vendor = vendors.find(v => v.id === vendorId);
+            if(vendor) {
+                document.getElementById('email-recipient').value = vendor.contactEmail || '';
+                document.getElementById('email-subject').value = `CBAM Data Request for ${vendor.operatorName}`;
+            }
+        }
+
+        window.shareLink = function(vendorId) {
+            const shareLinkModal = document.getElementById('share-link-modal');
+            shareLinkModal.dataset.vendorId = vendorId;
+            document.getElementById('cn-code-list').innerHTML = '';
+            document.getElementById('cn-code-input').value = '';
+            updateEmailPreview();
+            shareLinkModal.classList.remove('hidden');
+        }
+
+        function addCnCodeToList() {
+            const cnCodeInput = document.getElementById('cn-code-input');
+            const code = cnCodeInput.value.trim();
+            if (code.match(/^\d{8,10}$/)) {
+                const isCbam = CBAM_PREFIXES.some(prefix => code.startsWith(prefix));
+                const li = document.createElement('li');
+                li.className = 'flex justify-between items-center bg-gray-100 p-1 pl-2 rounded';
+                li.dataset.code = code;
+                const codeSpan = document.createElement('span');
+                codeSpan.className = 'flex items-center';
+                codeSpan.innerHTML = `${isCbam ? `<svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>` : `<svg class="w-5 h-5 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.79 4 4 0 2.21-1.79 4-4 4-1.742 0-3.223-.835-3.772-2M12 12v9m-4-4h8"></path></svg>`}<span>${code}</span>`;
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'text-red-500 font-bold px-2';
+                removeBtn.textContent = '×';
+                removeBtn.onclick = () => { li.remove(); updateEmailPreview(); };
+                li.appendChild(codeSpan);
+                li.appendChild(removeBtn);
+                document.getElementById('cn-code-list').appendChild(li);
+                cnCodeInput.value = '';
+                updateEmailPreview();
+            } else {
+                showAlert('Please enter a valid 8 to 10 digit CN code.', true);
+            }
+        }
+        
+        function getEmailBody(showAlertFlag = true) {
+            const shareLinkModal = document.getElementById('share-link-modal');
+            const vendorId = shareLinkModal.dataset.vendorId;
+            const vendor = vendors.find(v => v.id === vendorId);
+            if (!vendor) return '';
+
+            const codes = [...document.getElementById('cn-code-list').querySelectorAll('li')].map(li => li.dataset.code);
+            if (codes.length === 0) {
+                if (showAlertFlag) showAlert('Please add at least one CN code to request.', true);
+                return 'Please add CN codes to generate the email body.';
+            }
+
+            const submissionLink = `${window.location.origin}${window.location.pathname}?vendor=${vendorId}`;
+            
+            return `Dear ${vendor.contactName || 'Supplier'},
+
+As part of the EU's Carbon Border Adjustment Mechanism (CBAM) regulation, we require emissions data for the products you supply to us.
+
+Please provide the necessary data for the following CN codes:
+- ${codes.join('\n- ')}
+
+You can submit the data directly to our system using the secure link below:
+${submissionLink}
+
+Thank you for your prompt cooperation.
+
+Best regards,
+${appSettings.declarantName || 'Your Company'}`;
+        }
+        
+        window.copyForEmail = function(elementId, button) {
+             const element = document.getElementById(elementId);
+             element.select();
+             try {
+                document.execCommand('copy');
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                setTimeout(() => { button.textContent = originalText; }, 2000);
+            } catch (err) {
+                showAlert('Failed to copy. Please copy the text manually.', true);
+            }
+        }
+        
+        // --- OPERATOR SUBMISSION PAGE LOGIC ---
+        const addSubmissionGood = () => document.getElementById('submission-goods-list').appendChild(document.getElementById('submission-good-template').content.cloneNode(true));
+        
+        // --- REVIEW MODAL ---
+        window.openReviewModal = function(reportId, isViewMode = false) {
+            const reviewModal = document.getElementById('review-modal');
+            const report = reports.find(r => r.id === reportId);
+            if (!report) return;
+
+            const vendorDataContainer = document.getElementById('review-vendor-data');
+            vendorDataContainer.innerHTML = `<p><strong>Installation Name:</strong> ${report.vendorData.install_name}</p><h4 class="font-semibold mt-4 border-t pt-2">Goods (${(report.goods || []).length})</h4>${(report.goods || []).map(g => `<div class="border p-2 rounded-md mt-2 bg-gray-50"><p><strong>CN Code:</strong> ${g.cnCode}</p><p><strong>Direct Emissions:</strong> ${g.directEmissions} tCO2e/tonne</p><p><strong>Indirect Emissions:</strong> ${g.indirectEmissions} tCO2e/tonne</p></div>`).join('')}`;
+            
+            document.getElementById('review-report-id').value = reportId;
+            const reviewInvoiceInput = document.getElementById('review-invoice-number');
+            const reviewSadInput = document.getElementById('review-sad-reference');
+            const reviewRepNameInput = document.getElementById('review-rep-name');
+            const reviewRepIdInput = document.getElementById('review-rep-id');
+
+            reviewInvoiceInput.value = report.declarantInfo.invoice || '';
+            reviewSadInput.value = report.declarantInfo.sad || '';
+            reviewRepNameInput.value = report.declarantInfo.repName || '';
+            reviewRepIdInput.value = report.declarantInfo.repId || '';
+            
+            const isReadonly = isViewMode;
+            [reviewInvoiceInput, reviewSadInput, reviewRepNameInput, reviewRepIdInput].forEach(el => el.disabled = isReadonly);
+
+            const reviewModalHeader = document.getElementById('review-modal-header').querySelector('h2');
+            const finalSubmitBtn = document.getElementById('final-submit-btn');
+
+            reviewModalHeader.textContent = isViewMode ? 'View Submitted Report' : 'Review Vendor Submission';
+            document.getElementById('review-prompt-text').textContent = isViewMode ? 'This report has been submitted and cannot be edited.' : 'Please add your internal references before final submission.';
+            finalSubmitBtn.classList.toggle('hidden', isViewMode);
+            document.getElementById('cancel-review-btn').textContent = isViewMode ? 'Close' : 'Cancel';
+            
+            reviewModal.classList.remove('hidden');
+        }
+
+        function closeReviewModal() { document.getElementById('review-modal').classList.add('hidden'); }
+
+        async function finalSubmit() {
+            const reportId = document.getElementById('review-report-id').value;
+            const reportRef = doc(reportsCol, reportId);
+            const declarantInfo = { invoice: document.getElementById('review-invoice-number').value, sad: document.getElementById('review-sad-reference').value, repName: document.getElementById('review-rep-name').value, repId: document.getElementById('review-rep-id').value };
+            
+            await updateDoc(reportRef, {
+                status: 'Submitted',
+                lastEdited: new Date().toISOString().split('T')[0],
+                declarantInfo: declarantInfo
+            });
+            
+            closeReviewModal();
+        }
+
+        // --- DATA EXPORT ---
+        window.exportReportAsCSV = function(reportId) {
+            const report = reports.find(r => r.id === reportId);
+            if (!report) return;
+            exportToCsv([report], `CBAM_Report_${report.id}.csv`);
+        }
+
+        function exportPeriodReports() {
+            const period = document.getElementById('report-period-filter').value;
+            const reportsToExport = reports.filter(r => r.status === 'Submitted' && (period === 'All' || r.period === period));
+            if(reportsToExport.length === 0) {
+                showAlert(`No submitted reports found for ${period}.`, true);
+                return;
+            }
+            exportToCsv(reportsToExport, `CBAM_Consolidated_${period.replace(' ', '_')}.csv`);
+        }
+
+        function exportToCsv(reportsToExport, filename) {
+             let csvContent = "data:text/csv;charset=utf-8,";
+            const headers = ["Invoice", "SAD_Reference", "Operator_Name", "CN_Code", "Net_Weight_Tonnes", "Direct_Emissions_tCO2_per_Unit", "Indirect_Emissions_tCO2_per_Unit"];
+            csvContent += headers.join(",") + "\r\n";
+
+            reportsToExport.forEach(report => {
+                const operator = vendors.find(v => v.id === report.operatorId);
+                 (report.goods || []).forEach(good => {
+                    const row = [report.declarantInfo.invoice, report.declarantInfo.sad, operator ? `"${operator.operatorName.replace(/"/g, '""')}"` : '', good.cnCode, good.netWeight, good.directEmissions, good.indirectEmissions];
+                    csvContent += row.join(",") + "\r\n";
+                });
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function exportVendorsAsCSV() {
+            if (vendors.length === 0) { showAlert('No supplier data to export.', true); return; }
+            let csvContent = "data:text/csv;charset=utf-8,";
+            const headers = ["Operator_Name", "Installation_Name", "Country", "Status", "Contact_Name", "Contact_Email"];
+            csvContent += headers.join(",") + "\r\n";
+            vendors.forEach(vendor => {
+                const row = [`"${vendor.operatorName.replace(/"/g, '""')}"`, `"${vendor.installationName.replace(/"/g, '""')}"`, vendor.country, vendor.status, `"${(vendor.contactName || '').replace(/"/g, '""')}"`, `"${(vendor.contactEmail || '').replace(/"/g, '""')}"`];
+                csvContent += row.join(",") + "\r\n";
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "CBAM_Suppliers.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // --- INITIALIZATION ---
+        async function setupFirebaseAndListeners() {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            storage = getStorage(app);
+            setLogLevel('debug');
+
+            try {
+                await signInAnonymously(auth);
+            } catch (error) {
+                console.error("Authentication failed:", error);
+                document.body.innerHTML = `<div class="p-8 text-center text-red-600"><h1>Error: Authentication Failed</h1><p>Could not connect to the database. Please check your Firebase project settings and ensure Anonymous Authentication is enabled.</p></div>`;
+                document.getElementById('loading-overlay').style.display = 'none';
+                return false;
+            }
+            
+            vendorsCol = collection(db, `vendors`);
+            reportsCol = collection(db, `reports`);
+
+            onSnapshot(vendorsCol, (snapshot) => {
+                vendors = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                if (mainAppView.classList.contains('flex')) {
+                     renderVendors();
+                     renderDashboardStats();
+                }
+            }, (error) => console.error("Error fetching vendors:", error));
+
+            onSnapshot(reportsCol, (snapshot) => {
+                reports = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                if (mainAppView.classList.contains('flex')) {
+                    renderDashboard();
+                }
+            }, (error) => console.error("Error fetching reports:", error));
+            
+            return true;
+        }
+
+        function initializeMainApp() {
+            document.getElementById('report-search').addEventListener('input', (e) => renderReportsTable(e.target.value));
+            document.getElementById('vendor-search').addEventListener('input', (e) => renderVendors(e.target.value));
+            document.getElementById('add-vendor-btn').addEventListener('click', () => openVendorModal());
+            document.getElementById('cancel-vendor-btn').addEventListener('click', closeVendorModal);
+            document.getElementById('save-vendor-btn').addEventListener('click', saveVendor);
+            document.getElementById('download-vendors-btn').addEventListener('click', exportVendorsAsCSV);
+            document.getElementById('import-vendors-btn').addEventListener('click', () => document.getElementById('import-csv-input').click());
+            document.getElementById('import-csv-input').addEventListener('change', (e) => {
+                 const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const csv = event.target.result;
+                        const lines = csv.split('\n').slice(1);
+                        let importedCount = 0;
+                        lines.forEach(line => {
+                            const [operatorName, installationName, country, status, contactName, contactEmail] = line.split(',');
+                            if (operatorName && installationName && country) {
+                                addDoc(vendorsCol, { operatorName: operatorName.trim(), installationName: installationName.trim(), country: country.trim(), status: 'Awaiting Data', contactName: contactName ? contactName.trim() : '', contactEmail: contactEmail ? contactEmail.trim() : '' });
+                                importedCount++;
+                            }
+                        });
+                        showAlert(`${importedCount} suppliers imported successfully.`);
+                    };
+                    reader.readAsText(file);
+                }
+                e.target.value = '';
+            });
+            document.getElementById('save-settings-btn').addEventListener('click', () => {
+                appSettings.declarantName = document.getElementById('setting-declarant-name').value;
+                appSettings.eoriNumber = document.getElementById('setting-eori-number').value;
+                showAlert('Settings Saved!');
+            });
+            document.getElementById('cancel-review-btn').addEventListener('click', closeReviewModal);
+            document.getElementById('final-submit-btn').addEventListener('click', finalSubmit);
+            document.getElementById('add-cn-code-btn').addEventListener('click', addCnCodeToList);
+            document.getElementById('close-share-modal-btn').addEventListener('click', () => document.getElementById('share-link-modal').classList.add('hidden'));
+            document.getElementById('export-period-btn').addEventListener('click', exportPeriodReports);
+            
+            showPage('dashboard');
+            mainAppView.classList.remove('hidden');
+            mainAppView.classList.add('flex');
+        }
+
+        async function initializeOperatorPage(vendorId) {
+            await showOperatorSubmissionPage(vendorId);
+
+            document.getElementById('add-submission-good-btn').addEventListener('click', addSubmissionGood);
+            
+            const submissionPage = document.getElementById('operator-submission-page');
+            const submissionForm = document.getElementById('submission-form');
+
+            submissionPage.addEventListener('click', e => {
+                if (e.target.classList.contains('remove-item-btn')) { e.target.closest('.submission-good-item').remove(); }
+            });
+
+            submissionForm.addEventListener('change', e => {
+                if (e.target.classList.contains('carbon-price-checkbox')) {
+                    const goodItem = e.target.closest('.submission-good-item');
+                    if (goodItem) {
+                        const detailsSection = goodItem.querySelector('.carbon-price-details-section');
+                        const isChecked = e.target.checked;
+                        detailsSection.classList.toggle('hidden', !isChecked);
+                        detailsSection.querySelectorAll('input').forEach(input => {
+                            if (input.readOnly) return;
+                            if (isChecked) {
+                                input.setAttribute('required', '');
+                            } else {
+                                input.removeAttribute('required');
+                            }
+                        });
+                    }
+                }
+            });
+
+            submissionForm.addEventListener('input', e => {
+                const goodItem = e.target.closest('.submission-good-item');
+                if (!goodItem) return;
+
+                if (e.target.matches('[data-key="directEmissions"], [data-key="indirectEmissions"]')) {
+                    const direct = parseFloat(goodItem.querySelector('[data-key="directEmissions"]').value) || 0;
+                    const indirect = parseFloat(goodItem.querySelector('[data-key="indirectEmissions"]').value) || 0;
+                    goodItem.querySelector('[data-key="totalEmissions"]').value = (direct + indirect).toFixed(5);
+                }
+
+                if (e.target.matches('[data-cp-key="priceDue"], [data-cp-key="rebateAmount"]')) {
+                    const priceDue = parseFloat(goodItem.querySelector('[data-cp-key="priceDue"]').value) || 0;
+                    const rebateAmount = parseFloat(goodItem.querySelector('[data-cp-key="rebateAmount"]').value) || 0;
+                    goodItem.querySelector('[data-cp-key="effectivePrice"]').value = (priceDue - rebateAmount).toFixed(5);
+                }
+            });
+
+             submissionForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const goodsElements = document.querySelectorAll('.submission-good-item');
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData.entries());
+                const goods = [];
+
+                for (const goodEl of goodsElements) {
+                    const goodData = {};
+                    goodEl.querySelectorAll('input[data-key], select[data-key], textarea[data-key]').forEach(input => {
+                        if (input.type === 'checkbox') {
+                           goodData[input.dataset.key] = input.checked;
+                        } else if (input.type !== 'file') {
+                           goodData[input.dataset.key] = input.value;
+                        }
+                    });
+
+                    if (goodData.carbonPricePaid) {
+                        const carbonPriceData = {};
+                        goodEl.querySelectorAll('input[data-cp-key]').forEach(input => {
+                            carbonPriceData[input.dataset.cpKey] = input.value;
+                        });
+                        goodData.carbonPrice = carbonPriceData;
+                    }
+
+                    const fileInput = goodEl.querySelector('input[type="file"][data-key="supportingDocument"]');
+                    if (fileInput && fileInput.files.length > 0) {
+                        const file = fileInput.files[0];
+                        if (vendorId !== 'previewVendorId') {
+                             try {
+                                const storageRef = ref(storage, `uploads/${vendorId}/${new Date().getTime()}_${file.name}`);
+                                const snapshot = await uploadBytes(storageRef, file);
+                                goodData.supportingDocumentUrl = await getDownloadURL(snapshot.ref);
+                                goodData.supportingDocumentName = file.name;
+                            } catch (error) {
+                                console.error("File upload failed:", error);
+                                showAlert("Error uploading file. Please try again.", true);
+                                return;
+                            }
+                        } else {
+                             goodData.supportingDocumentName = file.name;
+                        }
+                    }
+                    goods.push(goodData);
+                };
+                data.goods = goods;
+                
+                if (vendorId === 'previewVendorId') {
+                    console.log("Preview submission:", data);
+                    showAlert("This is a preview. Data not submitted.");
+                    document.getElementById('submission-content').classList.add('hidden');
+                    document.getElementById('submission-success').classList.remove('hidden');
+                    return;
+                }
+
+                await addDoc(reportsCol, {
+                    period: 'Q4 2025', operatorId: vendorId, status: 'Pending Review', lastEdited: new Date().toISOString().split('T')[0], goods: data.goods, vendorData: data, declarantInfo: {}
+                });
+                
+                const vendorRef = doc(vendorsCol, vendorId);
+                await updateDoc(vendorRef, { status: 'Data Received' });
+
+                document.getElementById('submission-content').classList.add('hidden');
+                document.getElementById('submission-success').classList.remove('hidden');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const success = await setupFirebaseAndListeners();
+            if (!success) return;
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const vendorIdFromUrl = urlParams.get('vendor');
+
+            if (vendorIdFromUrl) {
+                initializeOperatorPage(vendorIdFromUrl);
+            } else {
+                initializeMainApp();
+            }
+            
+            document.getElementById('loading-overlay').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
+
